@@ -11,11 +11,11 @@ import { defineConfig } from "vite";
 export default defineConfig({
   build: {
     lib: {
-      entry: "src/index.ts",
+      entry: { index: "src/index.ts", glass: "src/theme/glass.ts" },
       formats: ["es"],
       // 产物名显式钉死为 index：vite lib 默认按包名命名（@baigong/fang → fang.js），
       // 而 package.json exports 与 postbuild 断言均指向 dist/es/index.js，三处必须一致。
-      fileName: () => "index.js",
+      fileName: (_format, name) => `${name}.js`,
     },
     outDir: "dist/es",
     rollupOptions: {

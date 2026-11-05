@@ -67,3 +67,21 @@ resolve: {
 
 `file:` 依赖在本机 npm 10.9.7 实测为 **symlink**（`npm run smoke` 第④步持续记录实际形态）。注意 symlink 指向的是包目录而非产物：消费方经 exports 读到的**只有 `dist/` 产物**——fang 侧改 `src` 后需在 fang 重跑 `npm run build`，新 `dist` 即时对消费方生效、无需在消费方重装；若换环境后形态变为目录复制，则 fang 任何改动都需在消费方重新安装。想让 `src` 改动不经构建即时见效，一律走上面的 alias 联调轨。
 
+
+## 毛玻璃主题（纸、锻共用）
+
+`@baigong/fang/glass` 与 `@baigong/fang/glass.css` 是独立、显式启用的入口，不导入 React、Tauri 或旧的深色 tokens，不改变原有 ThemeProvider。
+
+```ts
+import { initializeGlassTheme, applyResolvedTheme, applyNativeTheme } from "@baigong/fang/glass";
+import "@baigong/fang/glass.css";
+initializeGlassTheme(isTauri());
+applyResolvedTheme("light");
+await applyNativeTheme("light", isTauri() ? theme => getCurrentWindow().setTheme(theme) : undefined);
+```
+
+- `resolveTheme` / `watchSystemTheme` 提供跟随系统及可注销监听；应用自行保留既有偏好存储。
+- `.fang-glass-shell` 提供外壳背景；`.fang-glass-surface` 提供毛玻璃面板；`.fang-glass-chrome` 标记原生透明顶栏/导航。颜色统一为 `--fang-glass-*`，应用可映射至已有变量名。
+- 应用通过 `--fang-glass-app-background` 保留非原生预览的背景渐变，通过 `--fang-glass-blur` 调整现有面板模糊半径。纸的原生浮层透明度通过 `--fang-glass-native-panel-light/dark` 保留。
+- macOS 透明底色、深浅主题、减少透明效果及无 backdrop-filter 降级由公共样式处理。只有原生 macOS 启用桌面材质；Tauri `tauri.macos.conf.json` 的 windowEffects、透明窗口、原生按钮位置及权限仍由各应用配置。
+- 纸、锻暂用同一份 `npm pack` 产物 `vendor/baigong-fang-0.1.1.tgz`，package-lock 固定内容校验值，确保独立检出可执行 `npm ci`，无跨私有仓库凭据依赖。构建包是产物副本，实现只改坊源码。更新时先运行 `npm run check` 和 `npm run smoke`，再升级包版本、打包并同时更新两个消费方。

@@ -1,0 +1,66 @@
+/* Opt-in: never changes existing consumers of tokens.css / ThemeProvider. */
+:root[data-fang-glass] {
+  --fang-glass-bg: #edf0f3;
+  --fang-glass-panel: #f8fafbe6;
+  --fang-glass-subtle: #e7ecee;
+  --fang-glass-text: #253e40;
+  --fang-glass-secondary: #5b7073;
+  --fang-glass-muted: #728488;
+  --fang-glass-border: #c5d3d573;
+  --fang-glass-accent: #256c65;
+  --fang-glass-soft: #d8eae5;
+  --fang-glass-surface: #ffffff8f;
+  --fang-glass-edge: #ffffffc9;
+  --fang-glass-shadow: 0 12px 36px #314c5710;
+  --fang-glass-workspace: var(--fang-glass-app-background, var(--fang-glass-bg));
+}
+:root[data-fang-glass][data-theme="dark"] {
+  --fang-glass-bg: #17282d;
+  --fang-glass-panel: #22363ded;
+  --fang-glass-subtle: #2c444a;
+  --fang-glass-text: #e4efed;
+  --fang-glass-secondary: #b0c4c6;
+  --fang-glass-muted: #91abad;
+  --fang-glass-border: #72929542;
+  --fang-glass-accent: #90d8c4;
+  --fang-glass-soft: #31534c;
+  --fang-glass-surface: #233b43a6;
+  --fang-glass-edge: #8aafaf30;
+  --fang-glass-shadow: 0 12px 36px #07191f33;
+}
+.fang-glass-shell { background: var(--fang-glass-workspace); }
+.fang-glass-surface {
+  background: var(--fang-glass-surface);
+  backdrop-filter: blur(var(--fang-glass-blur, 28px));
+  -webkit-backdrop-filter: blur(var(--fang-glass-blur, 28px));
+}
+:root[data-fang-glass][data-native-material="macos"] {
+  background: transparent;
+  --fang-glass-surface: #ffffff30;
+  --fang-glass-edge: #ffffff70;
+  --fang-glass-workspace: #f1f5f526;
+  --fang-glass-panel: var(--fang-glass-native-panel-light, #f8fafbe6);
+}
+:root[data-fang-glass][data-native-material="macos"][data-theme="dark"] {
+  --fang-glass-surface: #17282d38;
+  --fang-glass-edge: #ffffff24;
+  --fang-glass-workspace: #11222838;
+  --fang-glass-panel: var(--fang-glass-native-panel-dark, #22363ded);
+}
+:root[data-native-material="macos"][data-fang-glass] body { background: transparent; }
+:root[data-native-material="macos"] .fang-glass-shell { border-radius: 12px; overflow: hidden; }
+:root[data-native-material="macos"] .fang-glass-chrome { background: #ffffff0a; }
+@supports not (backdrop-filter: blur(1px)) {
+  :root[data-fang-glass],
+  :root[data-fang-glass][data-native-material="macos"],
+  :root[data-fang-glass][data-native-material="macos"][data-theme="dark"] { --fang-glass-surface: var(--fang-glass-panel); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root[data-fang-glass][data-native-material="macos"],
+  :root[data-fang-glass][data-native-material="macos"][data-theme="dark"] {
+    --fang-glass-workspace: var(--fang-glass-bg);
+    --fang-glass-surface: var(--fang-glass-panel);
+  }
+  .fang-glass-surface { background: var(--fang-glass-panel); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  :root[data-native-material="macos"] .fang-glass-chrome { background: var(--fang-glass-panel); }
+}

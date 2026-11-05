@@ -89,3 +89,13 @@ const linkKind = stats.isSymbolicLink()
     : `other(${stats.mode})`;
 console.log(`[smoke] ④ node_modules/@baigong/fang 链接形态：${linkKind}`);
 console.log("[smoke] 全部通过");
+
+// The opt-in glass entry must work without loading React or a Tauri runtime.
+const glass = await import("@baigong/fang/glass");
+for (const name of ["initializeGlassTheme", "resolveTheme", "applyResolvedTheme", "watchSystemTheme", "applyNativeTheme"]) {
+  if (typeof glass[name] !== "function") fail(`glass 缺少 ${name}`);
+}
+const glassCss = fileURLToPath(import.meta.resolve("@baigong/fang/glass.css"));
+if (!existsSync(glassCss) || !statSync(glassCss).size) fail("glass.css 缺失或为空");
+if (!existsSync(join(packageRoot, "dist/types/theme/glass.d.ts"))) fail("glass 类型入口缺失");
+console.log("[smoke] glass JS/CSS/types 子路径交付通过");

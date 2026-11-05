@@ -67,3 +67,6 @@ if (code.includes('Symbol.for("react.')) {
 }
 console.log(`[postbuild] ③ React 外置断言通过（bundle ${code.length} 字节，保留外部 react 引用）`);
 console.log("[postbuild] 全部断言通过");
+
+copyFileSync(join(root, "src/theme/glass.css"), join(root, "dist/glass.css"));
+if (!statSync(join(root, "dist/glass.css")).size || !existsSync(join(root, "dist/es/glass.js"))) fail("glass 公共入口缺失");

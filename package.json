@@ -1,6 +1,6 @@
 {
   "name": "@baigong/fang",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "type": "module",
   "description": "百工·坊 —— 创作工具共享外壳：设计 token / 快捷键框架 / 停靠面板基础设施",
@@ -9,7 +9,12 @@
       "types": "./dist/types/index.d.ts",
       "import": "./dist/es/index.js"
     },
-    "./tokens.css": "./dist/tokens.css"
+    "./tokens.css": "./dist/tokens.css",
+    "./glass": {
+      "types": "./dist/types/theme/glass.d.ts",
+      "import": "./dist/es/glass.js"
+    },
+    "./glass.css": "./dist/glass.css"
   },
   "files": [
     "dist"
