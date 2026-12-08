@@ -1,6 +1,6 @@
 {
   "name": "@baigong/fang",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "private": true,
   "type": "module",
   "description": "百工·坊 —— 创作工具共享外壳：设计 token / 快捷键框架 / 停靠面板基础设施",

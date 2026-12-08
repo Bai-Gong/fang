@@ -3,6 +3,18 @@ import { describe, expect, it } from "vitest";
 import { ThemeProvider, useFangTheme } from "../src/theme/ThemeProvider";
 
 describe("ThemeProvider", () => {
+  it("允许外壳和主题预览使用不同主题", () => {
+    const { container } = render(
+      <ThemeProvider theme="light">
+        <p>浅色工作台</p>
+        <ThemeProvider theme="dark"><p>深色预览</p></ThemeProvider>
+      </ThemeProvider>,
+    );
+    const outer = container.querySelector<HTMLElement>('[data-fang-theme="light"]');
+    const inner = outer?.querySelector<HTMLElement>('[data-fang-theme="dark"]');
+    expect(outer?.style.colorScheme).toBe("light");
+    expect(inner?.style.colorScheme).toBe("dark");
+  });
   it("容器挂深色主题 class 与 data 标记（深色默认）", () => {
     const { container } = render(
       <ThemeProvider>

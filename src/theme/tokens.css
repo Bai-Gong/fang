@@ -1,30 +1,31 @@
 /**
- * 百工·坊 设计 token —— 深色为 :root 默认主题（产品分析既定事实，亮色主题在 roadmap）。
+ * 百工·坊设计 token。深色为默认，ThemeProvider 可在局部区域应用浅色。
  *
  * 对外消费入口：import '@baigong/fang/tokens.css'（主入口不注入样式，这是刻意约定，
  * 见 docs/工程骨架决策.md）；包内 demo/tests 经 src 直接导入。
  *
  * 与 tokens.ts 的变量名一致性由 tests/tokens.test.ts 锁定：修改任一端必须同步另一端。
  */
-:root {
+:root,
+[data-fang-theme="dark"] {
   /* —— 色板：中性（深色基底） —— */
-  --fang-color-bg: #1e1f22;
-  --fang-color-bg-raised: #26282c;
-  --fang-color-bg-overlay: #2e3136;
-  --fang-color-border: #3a3d43;
-  --fang-color-border-strong: #4a4e55;
-  --fang-color-text: #e4e6eb;
-  --fang-color-text-secondary: #a8adb8;
-  --fang-color-text-muted: #767c88;
+  --fang-color-bg: #1d1d1f;
+  --fang-color-bg-raised: #272729;
+  --fang-color-bg-overlay: #313134;
+  --fang-color-border: #3d3d42;
+  --fang-color-border-strong: #53535b;
+  --fang-color-text: #f1f1f3;
+  --fang-color-text-secondary: #b6b6bf;
+  --fang-color-text-muted: #95959e;
 
   /* —— 色板：功能色 —— */
-  --fang-color-accent: #4f8cff;
-  --fang-color-accent-hover: #6b9eff;
-  --fang-color-accent-active: #3d76e6;
+  --fang-color-accent: #9ab8f9;
+  --fang-color-accent-hover: #b3c9ff;
+  --fang-color-accent-active: #7fa1eb;
   --fang-color-danger: #e5534b;
   --fang-color-warning: #d4a72c;
   --fang-color-success: #57ab5a;
-  --fang-color-selected: rgba(79, 140, 255, 0.22);
+  --fang-color-selected: #3d485d;
   --fang-color-hover: rgba(255, 255, 255, 0.06);
 
   /* —— 间距：4px 基准 —— */
@@ -58,4 +59,23 @@
   --fang-radius-sm: 3px;
   --fang-radius-md: 5px;
   --fang-radius-lg: 8px;
+}
+
+[data-fang-theme="light"] {
+  --fang-color-bg: #dfe0e6;
+  --fang-color-bg-raised: #f6f6f8;
+  --fang-color-bg-overlay: #eeeef2;
+  --fang-color-border: #bebfc8;
+  --fang-color-border-strong: #9d9fae;
+  --fang-color-text: #222229;
+  --fang-color-text-secondary: #51515d;
+  --fang-color-text-muted: #626271;
+  --fang-color-accent: #36598e;
+  --fang-color-accent-hover: #294a7d;
+  --fang-color-accent-active: #21406e;
+  --fang-color-danger: #ad3039;
+  --fang-color-warning: #805713;
+  --fang-color-success: #326843;
+  --fang-color-selected: #cfddf9;
+  --fang-color-hover: rgba(28, 37, 61, 0.08);
 }
