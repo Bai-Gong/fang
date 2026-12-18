@@ -84,6 +84,7 @@ function WinIcon({ kind }: { kind: "min" | "max" | "restore" | "close" }) {
 
 export function TitleBar({ appName, appIcon, menus, center, actions, className, style }: TitleBarProps) {
   const rootRef = useRef<HTMLElement>(null);
+  const keyboardOpen = useRef<"first" | "last" | null>(null);
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const [maximized, setMaximized] = useState(false);
   // 适配器在应用入口渲染前注入，挂载帧读取一次即定（未注入 → 三键置灰）
@@ -105,6 +106,23 @@ export function TitleBar({ appName, appIcon, menus, center, actions, className, 
       off();
     };
   }, []);
+
+  function moveFocus(menu: Element, key: string) {
+    const items = Array.from(menu.querySelectorAll<HTMLButtonElement>('[role="menuitem"]:not([aria-disabled="true"])'));
+    if (!items.length) return;
+    const current = items.findIndex(item => item === document.activeElement);
+    const index = key === "Home" ? 0 : key === "End" ? items.length - 1
+      : (current + (key === "ArrowDown" ? 1 : -1) + items.length) % items.length;
+    items[index]?.focus();
+  }
+
+  useEffect(() => {
+    const menu = rootRef.current?.querySelector('[role="menu"]');
+    if (keyboardOpen.current && menu) {
+      moveFocus(menu, keyboardOpen.current === "first" ? "Home" : "End");
+    }
+    keyboardOpen.current = null;
+  }, [openIndex]);
 
   // 点外面 / Esc 关菜单
   useEffect(() => {
@@ -211,6 +229,18 @@ export function TitleBar({ appName, appIcon, menus, center, actions, className, 
                 style={menuButtonStyle(openIndex === index)}
                 aria-haspopup="menu"
                 aria-expanded={openIndex === index}
+                onKeyDown={event => {
+                  if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+                  event.preventDefault();
+                  event.stopPropagation();
+                  const first = event.key === "ArrowDown";
+                  const menu = event.currentTarget.nextElementSibling;
+                  if (menu) moveFocus(menu, first ? "Home" : "End");
+                  else {
+                    keyboardOpen.current = first ? "first" : "last";
+                    setOpenIndex(index);
+                  }
+                }}
                 onClick={() => onMenuButtonClick(index)}
                 onPointerEnter={(e: ReactPointerEvent<HTMLButtonElement>) => {
                   if (e.buttons === 0) onMenuButtonEnter(index);
@@ -219,7 +249,16 @@ export function TitleBar({ appName, appIcon, menus, center, actions, className, 
                 {entry.label}
               </button>
               {openIndex === index && (
-                <div role="menu" aria-label={entry.label} style={dropdownStyle}>
+                <div role="menu" aria-label={entry.label} style={dropdownStyle}
+                  onKeyDown={event => {
+                    if (!["ArrowDown", "ArrowUp", "Home", "End", "Escape"].includes(event.key)) return;
+                    event.stopPropagation();
+                    event.preventDefault();
+                    if (event.key === "Escape") {
+                      (event.currentTarget.previousElementSibling as HTMLButtonElement)?.focus();
+                      setOpenIndex(null);
+                    } else moveFocus(event.currentTarget, event.key);
+                  }}>
                   {entry.items.map((item, itemIndex) =>
                     item.kind === "separator" ? (
                       <div key={itemIndex} role="separator" style={{ height: 1, margin: "var(--fang-space-1) var(--fang-space-2)", background: "var(--fang-color-border)" }} />

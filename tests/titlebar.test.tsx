@@ -173,3 +173,24 @@ describe("TitleBar：窗口三键（适配器）", () => {
     expect(getWindowAdapter()).toBeNull();
   });
 });
+
+it("方向键打开菜单、跳过禁用项并循环，Esc 返回入口", () => {
+  render(<TitleBar appName="x" menus={[{ label: "文件", items: [
+    { kind: "item", label: "新建" },
+    { kind: "separator" },
+    { kind: "item", label: "保存", disabled: true },
+    { kind: "item", label: "关闭" },
+  ] }]} />);
+  const trigger = screen.getByRole("button", { name: "文件" });
+  const press = (key: string) => fireEvent.keyDown(document.activeElement!, { key });
+  trigger.focus();
+  press("ArrowDown");
+  expect(document.activeElement).toBe(screen.getByRole("menuitem", { name: "新建" }));
+  press("ArrowDown");
+  expect(document.activeElement).toBe(screen.getByRole("menuitem", { name: "关闭" }));
+  press("ArrowDown");
+  expect(document.activeElement).toBe(screen.getByRole("menuitem", { name: "新建" }));
+  press("Escape");
+  expect(document.activeElement).toBe(trigger);
+  expect(screen.queryByRole("menu")).toBeNull();
+});
